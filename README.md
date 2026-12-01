@@ -1,13 +1,12 @@
 # Ex. No: 9 - Packet Tracer: Subnet an IPv4 Network
-# Date: ___________
-________________________________________ <br>
+# Date: 01-12-26
 # Objective
 Design, configure, and verify an IPv4 subnetting scheme in Cisco Packet Tracer.<br>
 •	Subnet the 192.168.0.0/24 network into multiple subnets.<br>
 •	Assign addresses to LAN-A, LAN-B, and future networks.<br>
 •	Configure IP addressing on routers, switches, and PCs.<br>
 •	Verify connectivity using ping and router show commands.<br>
-________________________________________
+
 # Apparatus / Tools Required
 •	Cisco Packet Tracer<br>
 •	CustomerRouter (2911 or equivalent)<br>
@@ -18,10 +17,10 @@ ________________________________________
 •	ISP Workstation and ISP Server<br>
 •	Copper straight-through cables for LAN links<br>
 •	Serial DCE/DTE cable for WAN link<br>
-________________________________________<br>
+
 # Network Topology Diagram
-(Insert your Packet Tracer screenshot showing CustomerRouter → LAN-A Switch → PC-A, CustomerRouter → LAN-B Switch → PC-B, and ISP side with Router, Switch, Workstation, Server, and Serial link.)<br>
-________________________________________<br>
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/43d42891-e8b2-4b36-9fef-174b783831cf" />
+
 # Addressing Table
 Device	Interface	IP Address	Subnet Mask	Default Gateway<br>
 CustomerRouter	G0/0	(1st host of LAN-A subnet)	(Subnet mask)	N/A<br>
@@ -37,7 +36,7 @@ ISP Switch	VLAN1	209.165.200.226	255.255.255.224	209.165.200.225<br>
 ISP Workstation	NIC	209.165.200.235	255.255.255.224	209.165.200.225<br>
 ISP Server	NIC	209.165.200.240	255.255.255.224	209.165.200.225<br>
 (LAN-A and LAN-B IPs to be filled in after subnetting calculation.)<br>
-________________________________________<br>
+
 # Procedure
 # Part 1: Subnet the Assigned Network
 1.	Start with 192.168.0.0/24.<br>
@@ -51,7 +50,7 @@ o	Example: /26 (255.255.255.192) → 62 hosts per subnet, 4 subnets.
 o	Subnet 1 → LAN-A<br>
 o	Subnet 2 → LAN-B<br>
 o	Subnets 3 & 4 → Reserved<br>
-________________________________________<br>
+
 # Part 2: Configure the Devices
 CustomerRouter<br>
 •	Set hostname: hostname CustomerRouter<br>
@@ -76,7 +75,7 @@ Switches (LAN-A, LAN-B)<br>
 PCs (PC-A, PC-B)<br>
 •	Last host of subnet<br>
 •	Subnet mask and gateway configured<br>
-________________________________________<br>
+
 # Part 3: Verification & Testing
 1.	On routers:<br>
 o	show ip interface brief (check status up/up)<br>
@@ -85,18 +84,25 @@ o	show ip route (verify connected subnets)<br>
 o	Ping default gateway<br>
 o	Ping across subnets (PC-A ↔ PC-B)<br>
 o	Ping ISP Server<br>
-________________________________________<br>
+
 # Commands Used (Summary)
 •	Mode/navigation: enable, configure terminal, end<br>
 •	Interface config: interface g0/0, ip address, no shutdown<br>
 •	Show/verify: show ip interface brief, show ip route<br>
 •	Save: copy running-config startup-config<br>
-________________________________________<br>
+
 # Output (Attach Screenshots)
 •	show ip interface brief on CustomerRouter<br>
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/bba816c6-206d-41ee-9261-f92a82906a7e" />
+
 •	show ip route<br>
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/7c019f5a-cf19-4d41-8b6b-a4de8fc1c9d0" />
+
 •	Successful pings: PC-A → PC-B, PC-A → ISP Server<br>
-________________________________________<br>
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/3771ea4c-0d69-4dca-a918-7aac91adf2d7" />
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/914a1502-b48b-4436-a4b8-5ca83f91eba3" />
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/40e6937b-e7ed-40e3-b447-49d942070324" />
+
 # Result
 The IPv4 subnetting scheme was successfully designed and implemented. Router, switches, and PCs were configured with correct addressing. Connectivity within LANs, across subnets, and to ISP devices was verified using ping and show commands.<br>
 
